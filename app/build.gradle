@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.suno.streaming"
+    namespace = "com.example.streaming"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.suno.streaming"
+        applicationId = "com.example.streaming"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

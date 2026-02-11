@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "SunoStreaming"
+rootProject.name = "ExampleStreaming"
 include(":app")

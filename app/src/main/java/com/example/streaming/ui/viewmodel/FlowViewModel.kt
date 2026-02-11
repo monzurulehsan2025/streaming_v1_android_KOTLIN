@@ -1,10 +1,10 @@
 
-package com.suno.streaming.ui.viewmodel
+package com.example.streaming.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.suno.streaming.data.MockDataSource
-import com.suno.streaming.data.Track
+import com.example.streaming.data.MockDataSource
+import com.example.streaming.data.Track
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

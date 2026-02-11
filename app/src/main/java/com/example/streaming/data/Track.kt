@@ -1,5 +1,5 @@
 
-package com.suno.streaming.data
+package com.example.streaming.data
 
 data class Track(
     val id: String,
@@ -18,7 +18,7 @@ object MockDataSource {
         Track(
             id = "1",
             title = "Neon Horizon",
-            artist = "Suno AI • Synthwave",
+            artist = "Example AI • Synthwave",
             genre = "Electronic",
             coverUrl = "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17",
             duration = "3:45",

@@ -1,5 +1,5 @@
 
-package com.suno.streaming
+package com.example.streaming
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,10 +21,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.suno.streaming.data.Track
-import com.suno.streaming.ui.theme.*
-import com.suno.streaming.ui.viewmodel.FlowState
-import com.suno.streaming.ui.viewmodel.FlowViewModel
+import com.example.streaming.data.Track
+import com.example.streaming.ui.theme.*
+import com.example.streaming.ui.viewmodel.FlowState
+import com.example.streaming.ui.viewmodel.FlowViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,9 +33,9 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(typography = Typography) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = SunoDark
+                    color = ExampleDark
                 ) {
-                    SunoFlowScreen()
+                    ExampleFlowScreen()
                 }
             }
         }
@@ -43,10 +43,10 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun SunoFlowScreen(viewModel: FlowViewModel = viewModel()) {
+fun ExampleFlowScreen(viewModel: FlowViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
 
-    Box(modifier = Modifier.fillMaxSize().background(SunoDark)) {
+    Box(modifier = Modifier.fillMaxSize().background(ExampleDark)) {
         when (val s = state) {
             is FlowState.Loading -> LoadingView()
             is FlowState.Success -> {
@@ -55,7 +55,7 @@ fun SunoFlowScreen(viewModel: FlowViewModel = viewModel()) {
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                colors = listOf(SunoOrange.copy(alpha = 0.15f), SunoDark)
+                                colors = listOf(ExampleOrange.copy(alpha = 0.15f), ExampleDark)
                             )
                         )
                         .padding(horizontal = 16.dp)
@@ -89,11 +89,11 @@ fun TrackDetailScreen(track: Track, onBack: () -> Unit, onLike: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(SunoDark)
+            .background(ExampleDark)
             .padding(24.dp)
     ) {
         IconButton(onClick = onBack, modifier = Modifier.padding(bottom = 16.dp)) {
-            Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = SunoTextPrimary)
+            Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = ExampleTextPrimary)
         }
 
         AsyncImage(
@@ -115,13 +115,13 @@ fun TrackDetailScreen(track: Track, onBack: () -> Unit, onLike: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = track.title, style = MaterialTheme.typography.headlineMedium)
-                Text(text = track.artist, style = MaterialTheme.typography.titleLarge, color = SunoOrange)
+                Text(text = track.artist, style = MaterialTheme.typography.titleLarge, color = ExampleOrange)
             }
             IconButton(onClick = onLike) {
                 Icon(
                     imageVector = if (track.isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                     contentDescription = "Like",
-                    tint = if (track.isLiked) SunoOrange else SunoTextSecondary,
+                    tint = if (track.isLiked) ExampleOrange else ExampleTextSecondary,
                     modifier = Modifier.size(36.dp)
                 )
             }
@@ -136,7 +136,7 @@ fun TrackDetailScreen(track: Track, onBack: () -> Unit, onLike: () -> Unit) {
         Button(
             onClick = { /* Play Logic */ },
             modifier = Modifier.fillMaxWidth().height(56.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = SunoOrange),
+            colors = ButtonDefaults.buttonColors(containerColor = ExampleOrange),
             shape = RoundedCornerShape(28.dp)
         ) {
             Icon(Icons.Default.PlayArrow, contentDescription = null)
@@ -161,7 +161,7 @@ fun TrackList(tracks: List<Track>, onTrackClick: (Track) -> Unit) {
 @Composable
 fun TrackItem(track: Track, onClick: () -> Unit) {
     Surface(
-        color = SunoSurface,
+        color = ExampleSurface,
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick
@@ -183,11 +183,11 @@ fun TrackItem(track: Track, onClick: () -> Unit) {
             }
 
             if (track.isLiked) {
-                Icon(Icons.Default.Favorite, contentDescription = null, tint = SunoOrange, modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.Favorite, contentDescription = null, tint = ExampleOrange, modifier = Modifier.size(20.dp))
             }
             
             IconButton(onClick = { /* No-op just for visual */ }) {
-                Icon(imageVector = Icons.Default.PlayArrow, contentDescription = "Play", tint = SunoOrange, modifier = Modifier.size(32.dp))
+                Icon(imageVector = Icons.Default.PlayArrow, contentDescription = "Play", tint = ExampleOrange, modifier = Modifier.size(32.dp))
             }
         }
     }
@@ -196,7 +196,7 @@ fun TrackItem(track: Track, onClick: () -> Unit) {
 @Composable
 fun LoadingView() {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(color = SunoOrange)
+        CircularProgressIndicator(color = ExampleOrange)
     }
 }
 
@@ -207,10 +207,10 @@ fun ErrorView(message: String, onRetry: () -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = message, color = SunoTextPrimary)
+        Text(text = message, color = ExampleTextPrimary)
         Button(
             onClick = onRetry,
-            colors = ButtonDefaults.buttonColors(containerColor = SunoOrange)
+            colors = ButtonDefaults.buttonColors(containerColor = ExampleOrange)
         ) {
             Text("Retry")
         }
